@@ -41,6 +41,9 @@ const nextConfig = {
     return [
       { source: "/pl", destination: "/en", locale: false, permanent: false },
       { source: `/pl/:path((?!(?:${plPages})$).*)`, destination: "/en/:path", locale: false, permanent: false },
+      // Stará cesta /drink-taxi (aj /en/drink-taxi atď. cez i18n) dnes vracia 404.
+      // www.e-taxike.sk/drink-taxi ide 301 na túto 404; obsah drink taxi je na /cennik.
+      { source: "/drink-taxi", destination: "/cennik", permanent: true },
     ];
   },
   async rewrites() {
