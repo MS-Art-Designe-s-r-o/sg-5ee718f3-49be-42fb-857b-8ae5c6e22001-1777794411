@@ -50,7 +50,7 @@ export const de: Dictionary = {
       description:
         "Datenschutzerklärung von E-TAXI Košice gemäß DSGVO. Informationen zur Verarbeitung von Cookies, Marketingdaten und Ihren Rechten nach der DSGVO.",
       keywords:
-        "Datenschutzerklärung, DSGVO, Cookies, Datenverarbeitung, Rechte der betroffenen Personen, Google Analytics, Einwilligung zur Datenverarbeitung",
+        "Datenschutzerklärung, DSGVO, Cookies, Datenverarbeitung, Rechte der betroffenen Personen, Google Analytics, Meta Pixel, Einwilligung zur Datenverarbeitung",
     },
   },
 
@@ -591,9 +591,9 @@ export const de: Dictionary = {
     typesTitle: "Wir verwenden folgende Arten von Cookies:",
     essentialLabel: "Notwendige Cookies:",
     essentialText: "Erforderlich für die grundlegende Funktion der Website (Speichern Ihrer Einstellungen)",
-    marketingLabel: "Marketing-Cookies (Google Ads):",
+    marketingLabel: "Marketing-Cookies (Google Ads, Google Analytics, Meta Pixel):",
     marketingText:
-      "Wir verwenden Google Ads, um Werbung auszurichten und deren Wirksamkeit zu messen. Diese Cookies verfolgen Ihre Aktivität im Web und können zur Anzeige personalisierter Werbung verwendet werden.",
+      "Wir verwenden Google Ads, Google Analytics und Meta Pixel (Meta Platforms), um Werbung auszurichten sowie Besucherzahlen und die Wirksamkeit von Kampagnen zu messen. Diese Cookies verfolgen Ihre Aktivität im Web und können zur Anzeige personalisierter Werbung verwendet werden.",
     consentBefore:
       "Durch Klicken auf „Alle akzeptieren“ stimmen Sie der Speicherung von Cookies auf Ihrem Gerät zu, um die Navigation auf der Website zu verbessern, die Nutzung der Website zu analysieren und unsere Marketingaktivitäten zu unterstützen, gemäß unserer ",
     consentLink: "Datenschutzerklärung",
@@ -716,6 +716,8 @@ export const de: Dictionary = {
         "Browser- und Gerätetyp",
         "Besuchszeit und aufgerufene Seiten",
         "Google-Ads-Daten (zu Marketingzwecken)",
+        "Google-Analytics-Daten (zur Analyse der Besucherzahlen)",
+        "Meta-Pixel- / Meta-Platforms-Daten (zu Marketingzwecken)",
       ],
     },
     s4: {
@@ -723,7 +725,7 @@ export const de: Dictionary = {
       sub1Title: "4.1 Erbringung von Leistungen:",
       sub1Text: "Wir verarbeiten die zur Erbringung des Taxidienstes erforderlichen Daten (Vertragserfüllung)",
       sub2Title: "4.2 Marketingzwecke:",
-      sub2Text: "Mit Ihrer Einwilligung nutzen wir Google Ads für:",
+      sub2Text: "Mit Ihrer Einwilligung nutzen wir Google Ads, Google Analytics und Meta Pixel (Meta Platforms) für:",
       sub2Items: [
         "Ausrichtung relevanter Werbung",
         "Messung der Wirksamkeit von Werbekampagnen",
@@ -734,14 +736,21 @@ export const de: Dictionary = {
       sub3Text: "Analyse der Website-Nutzung zur Verbesserung des Nutzererlebnisses",
     },
     s5: {
-      title: "5. Informationen zu Google Ads",
-      p1Before: "Wir nutzen den Dienst ",
-      p1Strong: "Google Ads",
+      title: "5. Informationen zu Google Ads, Google Analytics und Meta Pixel",
+      p1Before: "Wir nutzen die Dienste ",
+      p1Strong: "Google Ads und Google Analytics",
       p1After: " der Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA).",
-      p2: "Google Ads verwendet Cookies, um Ihre Aktivität im Web zu verfolgen und personalisierte Werbung anzuzeigen. Google kann diese Daten mit weiteren Daten kombinieren, die es aus anderen Google-Diensten über Sie hat.",
+      p2: "Google Ads und Google Analytics verwenden Cookies, um Ihre Aktivität im Web zu verfolgen, Besucherzahlen zu messen und personalisierte Werbung anzuzeigen. Google kann diese Daten mit weiteren Daten kombinieren, die es aus anderen Google-Diensten über Sie hat.",
       rightsLabel: "Ihre Rechte:",
       rightsText: " Sie können sich jederzeit von personalisierter Google-Werbung abmelden unter: ",
       moreInfoText: "Weitere Informationen zur Datenverarbeitung durch Google finden Sie unter: ",
+      metaBefore: "Wir nutzen außerdem ",
+      metaStrong: "Meta Pixel",
+      metaAfter: " der Meta Platforms, Inc. (1 Meta Way, Menlo Park, CA 94025, USA).",
+      metaP2:
+        "Meta Pixel verwendet Cookies, um Besucherzahlen zu messen, Werbung zu bewerten und personalisierte Werbung auf Plattformen von Meta (zum Beispiel Facebook und Instagram) anzuzeigen.",
+      metaRightsText: " Die Werbeeinstellungen von Meta können Sie hier verwalten: ",
+      metaMoreInfoText: "Weitere Informationen zur Datenverarbeitung durch Meta Platforms finden Sie unter: ",
     },
     s6: {
       title: "6. Speicherdauer der Daten",

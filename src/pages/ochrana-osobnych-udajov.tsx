@@ -127,7 +127,7 @@ export default function PrivacyPolicy() {
                 </div>
               </section>
 
-              {/* Google Ads */}
+              {/* Google Ads, Google Analytics, Meta Pixel */}
               <section className="bg-muted/50 rounded-lg p-6 border border-border">
                 <h2 className="font-display font-bold text-2xl mb-4 text-foreground">
                   {p.s5.title}
@@ -159,6 +159,34 @@ export default function PrivacyPolicy() {
                       className="text-primary hover:underline"
                     >
                       policies.google.com/privacy
+                    </a>
+                  </p>
+                  <p>
+                    {p.s5.metaBefore}<strong>{p.s5.metaStrong}</strong>{p.s5.metaAfter}
+                  </p>
+                  <p>
+                    {p.s5.metaP2}
+                  </p>
+                  <p>
+                    <strong>{p.s5.rightsLabel}</strong>{p.s5.metaRightsText}
+                    <a
+                      href="https://www.facebook.com/adpreferences"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary hover:underline"
+                    >
+                      facebook.com/adpreferences
+                    </a>
+                  </p>
+                  <p>
+                    {p.s5.metaMoreInfoText}
+                    <a
+                      href="https://www.facebook.com/privacy/policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary hover:underline"
+                    >
+                      facebook.com/privacy/policy
                     </a>
                   </p>
                 </div>

@@ -17,6 +17,7 @@ import {
 import { MapPin, Navigation, Calendar, Users, Phone, Briefcase, Plane, Mail } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
 import type { Dictionary } from "@/locales";
+import { trackMeta } from "@/lib/metaPixel";
 
 const createBookingSchema = (t: Dictionary) =>
   z.object({
@@ -86,6 +87,8 @@ export function BookingForm() {
       const result = await response.json();
 
       if (response.ok) {
+        // Confirmed rides and price-estimate requests both succeed through this form.
+        trackMeta("Lead");
         alert(t.bookingForm.alerts.success);
         reset();
       } else {

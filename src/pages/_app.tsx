@@ -1,13 +1,20 @@
 import "@/styles/globals.css";
 import Script from 'next/script'
 import type { AppProps } from "next/app";
+import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { ThemeProvider } from "@/contexts/ThemeProvider";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Toaster } from "@/components/ui/toaster";
+import { getMetaPixelId, metaPixelBootstrap, trackMeta } from "@/lib/metaPixel";
+
+const META_PIXEL_ID = getMetaPixelId();
 
 export default function App({ Component, pageProps }: AppProps) {
+  const router = useRouter();
+
   // Track clicks on any tel: link as GA4 "contact_phone" (imported to Google Ads)
+  // and as a Meta Pixel Contact event. Both are guarded so a missing script cannot throw.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const target = e.target as Element | null;
@@ -17,10 +24,23 @@ export default function App({ Component, pageProps }: AppProps) {
       if (typeof w.gtag === "function") {
         w.gtag("event", "contact_phone", { link_url: link.href });
       }
+      trackMeta("Contact");
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
   }, []);
+
+  // PageView on client-side navigations only. The base snippet already fires
+  // PageView on the first load, and routeChangeComplete does not run then.
+  useEffect(() => {
+    const onRouteChange = () => {
+      trackMeta("PageView");
+    };
+    router.events.on("routeChangeComplete", onRouteChange);
+    return () => {
+      router.events.off("routeChangeComplete", onRouteChange);
+    };
+  }, [router.events]);
 
   return (
     <ThemeProvider>
@@ -47,6 +67,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-W2XG84SD');`
         }}
       />
+      <Script id="meta-pixel" strategy="afterInteractive">
+        {metaPixelBootstrap(META_PIXEL_ID)}
+      </Script>
+      <noscript>
+        {/* Plain img: the 1×1 pixel must load with JavaScript disabled, so next/image does not apply. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          height={1}
+          width={1}
+          style={{ display: "none" }}
+          alt=""
+          src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
+        />
+      </noscript>
       <Component {...pageProps} />
       <CookieConsent />
       <Toaster />
