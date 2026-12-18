@@ -50,7 +50,7 @@ export const en: Dictionary = {
       description:
         "E-TAXI Košice privacy policy in accordance with the GDPR. Information about the processing of cookies, marketing data and your rights under the GDPR regulation.",
       keywords:
-        "privacy policy, GDPR, cookies, data processing, data subject rights, Google Analytics, consent to data processing",
+        "privacy policy, GDPR, cookies, data processing, data subject rights, Google Analytics, Meta Pixel, consent to data processing",
     },
   },
 
@@ -591,9 +591,9 @@ export const en: Dictionary = {
     typesTitle: "We use the following types of cookies:",
     essentialLabel: "Essential cookies:",
     essentialText: "Required for the basic functioning of the site (remembering your preferences)",
-    marketingLabel: "Marketing cookies (Google Ads):",
+    marketingLabel: "Marketing cookies (Google Ads, Google Analytics, Meta Pixel):",
     marketingText:
-      "We use Google Ads to target advertising and measure its effectiveness. These cookies track your activity on the web and may be used to display personalised ads.",
+      "We use Google Ads, Google Analytics and Meta Pixel (Meta Platforms) to target advertising, measure traffic and campaign effectiveness. These cookies track your activity on the web and may be used to display personalised ads.",
     consentBefore:
       "By clicking “Accept all” you agree to the storing of cookies on your device to enhance site navigation, analyse site usage and support our marketing activities, in accordance with our ",
     consentLink: "Privacy Policy",
@@ -716,6 +716,8 @@ export const en: Dictionary = {
         "Browser and device type",
         "Time of visit and pages viewed",
         "Google Ads data (for marketing purposes)",
+        "Google Analytics data (to analyse traffic)",
+        "Meta Pixel / Meta Platforms data (for marketing purposes)",
       ],
     },
     s4: {
@@ -723,7 +725,7 @@ export const en: Dictionary = {
       sub1Title: "4.1 Providing services:",
       sub1Text: "We process the data necessary to provide the taxi service (performance of a contract)",
       sub2Title: "4.2 Marketing purposes:",
-      sub2Text: "With your consent, we use Google Ads for:",
+      sub2Text: "With your consent, we use Google Ads, Google Analytics and Meta Pixel (Meta Platforms) for:",
       sub2Items: [
         "Targeting relevant advertising",
         "Measuring the effectiveness of advertising campaigns",
@@ -734,14 +736,21 @@ export const en: Dictionary = {
       sub3Text: "Analysing website usage to improve the user experience",
     },
     s5: {
-      title: "5. Information about Google Ads",
+      title: "5. Information about Google Ads, Google Analytics and Meta Pixel",
       p1Before: "We use the ",
-      p1Strong: "Google Ads",
-      p1After: " service provided by Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA).",
-      p2: "Google Ads uses cookies to track your activity on the web and display personalised ads. Google may combine this data with other data it holds about you from other Google services.",
+      p1Strong: "Google Ads and Google Analytics",
+      p1After: " services provided by Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA).",
+      p2: "Google Ads and Google Analytics use cookies to track your activity on the web, measure traffic and display personalised ads. Google may combine this data with other data it holds about you from other Google services.",
       rightsLabel: "Your rights:",
       rightsText: " You can opt out of Google personalised ads at any time at: ",
       moreInfoText: "More information about data processing by Google can be found at: ",
+      metaBefore: "We also use ",
+      metaStrong: "Meta Pixel",
+      metaAfter: " provided by Meta Platforms, Inc. (1 Meta Way, Menlo Park, CA 94025, USA).",
+      metaP2:
+        "Meta Pixel uses cookies to measure traffic, evaluate ads and display personalised ads on Meta platforms (for example Facebook and Instagram).",
+      metaRightsText: " You can manage Meta ad settings at: ",
+      metaMoreInfoText: "More information about data processing by Meta Platforms can be found at: ",
     },
     s6: {
       title: "6. Data retention period",

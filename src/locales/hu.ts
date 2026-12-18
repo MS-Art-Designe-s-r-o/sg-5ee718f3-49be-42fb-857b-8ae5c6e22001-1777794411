@@ -50,7 +50,7 @@ export const hu: Dictionary = {
       description:
         "Az E-TAXI Kassa adatvédelmi tájékoztatója a GDPR-nak megfelelően. Tájékoztatás a sütik és marketingadatok kezeléséről, valamint a GDPR szerinti jogairól.",
       keywords:
-        "adatvédelmi tájékoztató, GDPR, sütik, adatkezelés, érintettek jogai, Google Analytics, hozzájárulás az adatkezeléshez",
+        "adatvédelmi tájékoztató, GDPR, sütik, adatkezelés, érintettek jogai, Google Analytics, Meta Pixel, hozzájárulás az adatkezeléshez",
     },
   },
 
@@ -591,9 +591,9 @@ export const hu: Dictionary = {
     typesTitle: "A következő típusú sütiket használjuk:",
     essentialLabel: "Szükséges sütik:",
     essentialText: "Az oldal alapvető működéséhez szükségesek (a beállításai megjegyzése)",
-    marketingLabel: "Marketing sütik (Google Ads):",
+    marketingLabel: "Marketing sütik (Google Ads, Google Analytics, Meta Pixel):",
     marketingText:
-      "A Google Ads szolgáltatást a hirdetések célzására és hatékonyságuk mérésére használjuk. Ezek a sütik nyomon követik az Ön tevékenységét a weben, és személyre szabott hirdetések megjelenítésére használhatók.",
+      "A Google Ads, a Google Analytics és a Meta Pixel (Meta Platforms) szolgáltatást a hirdetések célzására, a látogatottság és a kampányok hatékonyságának mérésére használjuk. Ezek a sütik nyomon követik az Ön tevékenységét a weben, és személyre szabott hirdetések megjelenítésére használhatók.",
     consentBefore:
       "Az „Összes elfogadása“ gombra kattintva hozzájárul a sütik eszközén való tárolásához az oldalon való navigáció javítása, az oldal használatának elemzése és marketingtevékenységeink támogatása érdekében, ",
     consentLink: "Adatvédelmi tájékoztatónkkal",
@@ -716,6 +716,8 @@ export const hu: Dictionary = {
         "Böngésző és eszköz típusa",
         "Látogatás ideje és megtekintett oldalak",
         "Google Ads adatok (marketingcélokra)",
+        "Google Analytics adatok (a látogatottság elemzésére)",
+        "Meta Pixel / Meta Platforms adatok (marketingcélokra)",
       ],
     },
     s4: {
@@ -723,7 +725,7 @@ export const hu: Dictionary = {
       sub1Title: "4.1 Szolgáltatások nyújtása:",
       sub1Text: "A taxiszolgálat biztosításához szükséges adatokat kezeljük (szerződés teljesítése)",
       sub2Title: "4.2 Marketingcélok:",
-      sub2Text: "Az Ön hozzájárulásával a Google Adst a következőkre használjuk:",
+      sub2Text: "Az Ön hozzájárulásával a Google Ads, a Google Analytics és a Meta Pixel (Meta Platforms) szolgáltatást a következőkre használjuk:",
       sub2Items: [
         "Releváns hirdetések célzása",
         "A reklámkampányok hatékonyságának mérése",
@@ -734,14 +736,21 @@ export const hu: Dictionary = {
       sub3Text: "A weboldal használatának elemzése a felhasználói élmény javítása érdekében",
     },
     s5: {
-      title: "5. Tájékoztatás a Google Ads szolgáltatásról",
+      title: "5. Tájékoztatás a Google Ads, a Google Analytics és a Meta Pixel szolgáltatásról",
       p1Before: "A ",
-      p1Strong: "Google Ads",
+      p1Strong: "Google Ads és a Google Analytics",
       p1After: " szolgáltatást használjuk, amelyet a Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA) nyújt.",
-      p2: "A Google Ads sütiket használ az Ön webes tevékenységének nyomon követésére és személyre szabott hirdetések megjelenítésére. A Google ezeket az adatokat összekapcsolhatja más Google-szolgáltatásokból Önről gyűjtött adatokkal.",
+      p2: "A Google Ads és a Google Analytics sütiket használ az Ön webes tevékenységének nyomon követésére, a látogatottság mérésére és személyre szabott hirdetések megjelenítésére. A Google ezeket az adatokat összekapcsolhatja más Google-szolgáltatásokból Önről gyűjtött adatokkal.",
       rightsLabel: "Az Ön jogai:",
       rightsText: " A személyre szabott Google-hirdetésekről bármikor leiratkozhat itt: ",
       moreInfoText: "A Google általi adatkezelésről további információt itt talál: ",
+      metaBefore: "Használjuk továbbá a ",
+      metaStrong: "Meta Pixel",
+      metaAfter: " szolgáltatást, amelyet a Meta Platforms, Inc. (1 Meta Way, Menlo Park, CA 94025, USA) nyújt.",
+      metaP2:
+        "A Meta Pixel sütiket használ a látogatottság mérésére, a hirdetések értékelésére és személyre szabott hirdetések megjelenítésére a Meta platformjain (például Facebook és Instagram).",
+      metaRightsText: " A Meta hirdetési beállításait itt kezelheti: ",
+      metaMoreInfoText: "A Meta Platforms általi adatkezelésről további információt itt talál: ",
     },
     s6: {
       title: "6. Az adatok tárolási ideje",

@@ -94,9 +94,9 @@ export const pl: Dictionary = {
     typesTitle: "Używamy następujących rodzajów plików cookie:",
     essentialLabel: "Niezbędne pliki cookie:",
     essentialText: "Wymagane do podstawowego działania strony (zapamiętanie Twoich preferencji)",
-    marketingLabel: "Marketingowe pliki cookie (Google Ads):",
+    marketingLabel: "Marketingowe pliki cookie (Google Ads, Google Analytics, Meta Pixel):",
     marketingText:
-      "Używamy Google Ads do kierowania reklam i mierzenia ich skuteczności. Te pliki cookie śledzą Twoją aktywność w sieci i mogą służyć do wyświetlania spersonalizowanych reklam.",
+      "Używamy Google Ads, Google Analytics i Meta Pixel (Meta Platforms) do kierowania reklam oraz mierzenia ruchu i skuteczności kampanii. Te pliki cookie śledzą Twoją aktywność w sieci i mogą służyć do wyświetlania spersonalizowanych reklam.",
     consentBefore:
       "Klikając „Akceptuj wszystkie” zgadzasz się na zapisywanie plików cookie na Twoim urządzeniu w celu ułatwienia nawigacji, analizy korzystania ze strony i wsparcia naszych działań marketingowych, zgodnie z naszą ",
     consentLink: "Polityką prywatności",

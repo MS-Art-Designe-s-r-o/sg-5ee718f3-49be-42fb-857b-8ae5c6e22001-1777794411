@@ -50,7 +50,7 @@ export const sk = {
       description:
         "Zásady ochrany osobných údajov E-TAXI Košice v súlade s GDPR. Informácie o spracúvaní cookies, marketingových údajov a vašich právach podľa nariadenia GDPR.",
       keywords:
-        "ochrana osobných údajov, GDPR, cookies, spracúvanie údajov, práva subjektov údajov, Google Analytics, súhlas so spracovaním údajov",
+        "ochrana osobných údajov, GDPR, cookies, spracúvanie údajov, práva subjektov údajov, Google Analytics, Meta Pixel, súhlas so spracovaním údajov",
     },
   },
 
@@ -591,9 +591,9 @@ export const sk = {
     typesTitle: "Používame nasledujúce typy cookies:",
     essentialLabel: "Nevyhnutné cookies:",
     essentialText: "Potrebné pre základné fungovanie stránky (zapamätanie vašich preferencií)",
-    marketingLabel: "Marketingové cookies (Google Ads):",
+    marketingLabel: "Marketingové cookies (Google Ads, Google Analytics, Meta Pixel):",
     marketingText:
-      "Používame Google Ads na cielenie reklám a meranie ich efektivity. Tieto cookies sledujú vašu aktivitu na webe a môžu byť použité na zobrazenie personalizovaných reklám.",
+      "Používame Google Ads, Google Analytics a Meta Pixel (Meta Platforms) na cielenie reklám, meranie návštevnosti a efektivity kampaní. Tieto cookies sledujú vašu aktivitu na webe a môžu byť použité na zobrazenie personalizovaných reklám.",
     consentBefore:
       "Kliknutím na „Prijať všetky cookies“ súhlasíte s ukladaním cookies na vašom zariadení na účely vylepšenia navigácie na stránke, analýzy využívania stránky a marketingových aktivít v súlade s ",
     consentLink: "Zásadami ochrany osobných údajov",
@@ -716,6 +716,8 @@ export const sk = {
         "Typ prehliadača a zariadenia",
         "Čas návštevy a prezerané stránky",
         "Údaje z Google Ads (pre marketingové účely)",
+        "Údaje z Google Analytics (na analýzu návštevnosti)",
+        "Údaje z Meta Pixel / Meta Platforms (pre marketingové účely)",
       ],
     },
     s4: {
@@ -723,7 +725,7 @@ export const sk = {
       sub1Title: "4.1 Poskytovanie služieb:",
       sub1Text: "Spracovávame údaje potrebné na zabezpečenie taxislužby (plnenie zmluvy)",
       sub2Title: "4.2 Marketingové účely:",
-      sub2Text: "S vaším súhlasom používame Google Ads na:",
+      sub2Text: "S vaším súhlasom používame Google Ads, Google Analytics a Meta Pixel (Meta Platforms) na:",
       sub2Items: [
         "Cielenie relevantných reklám",
         "Meranie efektivity reklamných kampaní",
@@ -734,14 +736,21 @@ export const sk = {
       sub3Text: "Analýza využívania webovej stránky na zlepšenie používateľského zážitku",
     },
     s5: {
-      title: "5. Informácie o Google Ads",
-      p1Before: "Používame službu ",
-      p1Strong: "Google Ads",
+      title: "5. Informácie o Google Ads, Google Analytics a Meta Pixel",
+      p1Before: "Používame služby ",
+      p1Strong: "Google Ads a Google Analytics",
       p1After: " od spoločnosti Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA).",
-      p2: "Google Ads používa cookies na sledovanie vašej aktivity na webe a zobrazovanie personalizovaných reklám. Google môže tieto údaje spojiť s ďalšími údajmi, ktoré o vás má z iných služieb Google.",
+      p2: "Google Ads a Google Analytics používajú cookies na sledovanie vašej aktivity na webe, meranie návštevnosti a zobrazovanie personalizovaných reklám. Google môže tieto údaje spojiť s ďalšími údajmi, ktoré o vás má z iných služieb Google.",
       rightsLabel: "Vaše práva:",
       rightsText: " Môžete sa kedykoľvek odhlásiť z personalizovaných reklám Google na stránke: ",
       moreInfoText: "Viac informácií o spracovaní údajov spoločnosťou Google nájdete na: ",
+      metaBefore: "Používame tiež ",
+      metaStrong: "Meta Pixel",
+      metaAfter: " od spoločnosti Meta Platforms, Inc. (1 Meta Way, Menlo Park, CA 94025, USA).",
+      metaP2:
+        "Meta Pixel používa cookies na meranie návštevnosti, hodnotenie reklám a zobrazovanie personalizovaných reklám na platformách spoločnosti Meta (napríklad Facebook a Instagram).",
+      metaRightsText: " Nastavenia reklám Meta môžete spravovať na stránke: ",
+      metaMoreInfoText: "Viac informácií o spracovaní údajov spoločnosťou Meta Platforms nájdete na: ",
     },
     s6: {
       title: "6. Doba uchovávania údajov",
