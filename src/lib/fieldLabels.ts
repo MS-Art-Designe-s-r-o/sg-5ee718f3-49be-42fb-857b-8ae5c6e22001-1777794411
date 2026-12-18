@@ -25,6 +25,12 @@ export const FIELD_LABELS: Record<string, string> = {
   platnostOd: "Platnosť od",
   platnostDo: "Platnosť do",
   // profil vodiča
+  meno: "Meno",
+  priezvisko: "Priezvisko",
+  volaciZnak: "Volací znak",
+  miestoStriedania: "Miesto striedania",
+  aktivny: "Účet aktívny",
+  registracnyPoplatokUhradeny: "Registračný poplatok",
   titulPred: "Titul pred menom",
   titulZa: "Titul za menom",
   datumNarodenia: "Dátum narodenia",
