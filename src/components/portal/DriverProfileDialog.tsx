@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 
 type Masked = { hasValue: boolean; maska: string | null };
@@ -19,6 +20,9 @@ type Rezim = "VO_FLOTILE" | "VLASTNA_KONCESIA";
 type StranaTyp = "FYZICKA_OSOBA" | "PRAVNICKA_OSOBA";
 
 type Profile = {
+  meno: string; priezvisko: string; email: string;
+  telefon: string | null; volaciZnak: string | null; miestoStriedania: string | null;
+  aktivny: boolean; mustSetPassword: boolean; registracnyPoplatokUhradeny: boolean;
   titulPred: string | null; titulZa: string | null; datumNarodenia: string | null;
   rodneCislo: Masked; cisloOp: Masked;
   trvalyPobyt: string | null; cisloVp: string | null; cisloPvt: string | null; pvtPlatnostDo: string | null;
@@ -30,6 +34,11 @@ type Profile = {
 
 type FleetOption = { id: number; obchodneMeno: string; aktivna?: boolean };
 
+/** Identita z tabuľky User (prihlasovací e-mail, meno, kontakt). */
+const IDENTITY_TEXT_KEYS = [
+  "meno", "priezvisko", "email", "telefon", "volaciZnak", "miestoStriedania",
+] as const;
+
 /** Textové polia formulára (prázdny reťazec = nevyplnené). */
 const TEXT_KEYS = [
   "titulPred", "titulZa", "datumNarodenia", "trvalyPobyt", "cisloVp", "cisloPvt", "pvtPlatnostDo", "iban",
@@ -37,24 +46,35 @@ const TEXT_KEYS = [
   "cisloKoncesie", "koncesiaPlatnostDo", "firmaStatutar",
 ] as const;
 
-type Form = Record<(typeof TEXT_KEYS)[number], string> & {
-  stav: Stav;
-  fleetId: string; // "" = žiadna
-  rezim: "" | Rezim;
-  stranaTyp: "" | StranaTyp;
-};
+type Form = Record<(typeof TEXT_KEYS)[number], string> &
+  Record<(typeof IDENTITY_TEXT_KEYS)[number], string> & {
+    stav: Stav;
+    fleetId: string; // "" = žiadna
+    rezim: "" | Rezim;
+    stranaTyp: "" | StranaTyp;
+    aktivny: boolean;
+    registracnyPoplatokUhradeny: boolean;
+    mustSetPassword: boolean;
+  };
 
 const NONE = "none";
 const REVEAL_MS = 30_000;
 
 function toForm(p: Profile): Form {
   const base = Object.fromEntries(TEXT_KEYS.map((k) => [k, p[k] ?? ""])) as Record<(typeof TEXT_KEYS)[number], string>;
+  const identity = Object.fromEntries(
+    IDENTITY_TEXT_KEYS.map((k) => [k, p[k] ?? ""])
+  ) as Record<(typeof IDENTITY_TEXT_KEYS)[number], string>;
   return {
     ...base,
+    ...identity,
     stav: p.stav,
     fleetId: p.fleetId ? String(p.fleetId) : "",
     rezim: p.rezim ?? "",
     stranaTyp: p.stranaTyp ?? "",
+    aktivny: p.aktivny,
+    registracnyPoplatokUhradeny: p.registracnyPoplatokUhradeny,
+    mustSetPassword: p.mustSetPassword,
   };
 }
 
@@ -63,9 +83,11 @@ type SecretField = "rodneCislo" | "cisloOp";
 export function DriverProfileDialog({
   driver,
   onClose,
+  onSaved,
 }: {
   driver: { id: number; meno: string; priezvisko: string };
   onClose: () => void;
+  onSaved?: () => void;
 }) {
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
@@ -132,7 +154,7 @@ export function DriverProfileDialog({
   }, [driver.id]);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setForm((f) => (f ? { ...f, [k]: v } : f));
-  const text = (k: (typeof TEXT_KEYS)[number], type = "text") => ({
+  const text = (k: (typeof TEXT_KEYS)[number] | (typeof IDENTITY_TEXT_KEYS)[number], type = "text") => ({
     type,
     value: form?.[k] ?? "",
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => set(k, e.target.value),
@@ -163,6 +185,16 @@ export function DriverProfileDialog({
   async function save() {
     if (!form || !orig) return;
     const payload: Record<string, unknown> = {};
+    for (const k of IDENTITY_TEXT_KEYS) {
+      if (form[k].trim() !== orig[k].trim()) {
+        if (k === "meno" || k === "priezvisko" || k === "email") payload[k] = form[k].trim();
+        else payload[k] = form[k].trim() || null;
+      }
+    }
+    if (form.aktivny !== orig.aktivny) payload.aktivny = form.aktivny;
+    if (form.registracnyPoplatokUhradeny !== orig.registracnyPoplatokUhradeny) {
+      payload.registracnyPoplatokUhradeny = form.registracnyPoplatokUhradeny;
+    }
     for (const k of TEXT_KEYS) if (form[k].trim() !== orig[k].trim()) payload[k] = form[k].trim() || null;
     if (form.stav !== orig.stav) payload.stav = form.stav;
     if (form.fleetId !== orig.fleetId) payload.fleetId = form.fleetId ? Number(form.fleetId) : null;
@@ -176,14 +208,28 @@ export function DriverProfileDialog({
       toast({ title: "Žiadne zmeny" });
       return;
     }
+    if (!form.meno.trim() || !form.priezvisko.trim() || !form.email.trim()) {
+      toast({ title: "Meno, priezvisko a e-mail sú povinné", variant: "destructive" });
+      return;
+    }
+    if (typeof payload.email === "string") {
+      const pending = orig.mustSetPassword
+        ? " Vodič ešte nemá heslo — po uložení mu príde nová pozvánka na novú adresu."
+        : " Heslo ostáva rovnaké; pri ďalšom prihlásení treba použiť nový e-mail.";
+      if (!confirm(`E-mail je prihlasovací údaj.${pending} Pokračovať?`)) return;
+    }
     setSaving(true);
     try {
-      const r = await apiFetch<{ profile: Profile }>(`/api/portal/drivers/${driver.id}/profile`, {
+      const r = await apiFetch<{ profile: Profile; inviteLink?: string }>(`/api/portal/drivers/${driver.id}/profile`, {
         method: "PUT",
         body: JSON.stringify(payload),
       });
       applyProfile(r.profile);
-      toast({ title: "Uložené" });
+      onSaved?.();
+      toast({
+        title: "Uložené",
+        description: r.inviteLink ? `SMTP nenastavené — odkaz na heslo: ${r.inviteLink}` : undefined,
+      });
       onClose();
     } catch (e) {
       toast({ title: "Chyba", description: describeApiError(e), variant: "destructive" });
@@ -240,13 +286,49 @@ export function DriverProfileDialog({
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Profil — {driver.priezvisko} {driver.meno}</DialogTitle>
+          <DialogTitle>
+            Upraviť profil — {form ? `${form.priezvisko} ${form.meno}` : `${driver.priezvisko} ${driver.meno}`}
+          </DialogTitle>
         </DialogHeader>
 
         {loading || !form ? (
           <p className="text-sm text-muted-foreground py-6 text-center">Načítavam…</p>
         ) : (
           <div className="space-y-5">
+            <section>
+              <h3 className="font-semibold text-sm mb-2">Účet a kontakt</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><Label>Meno</Label><Input {...text("meno")} /></div>
+                <div><Label>Priezvisko</Label><Input {...text("priezvisko")} /></div>
+                <div><Label>Volací znak</Label><Input placeholder="napr. E10" {...text("volaciZnak")} /></div>
+                <div><Label>Telefón</Label><Input {...text("telefon")} /></div>
+                <div className="sm:col-span-2">
+                  <Label>E-mail</Label>
+                  <Input type="email" autoComplete="off" {...text("email", "email")} />
+                  <p className="text-xs text-muted-foreground mt-1">
+                    E-mail slúži na prihlásenie. Telefón sa na prihlásenie nepoužíva.
+                    {form.mustSetPassword ? " Vodič ešte nemá nastavené heslo." : ""}
+                  </p>
+                </div>
+                <div className="sm:col-span-2"><Label>Miesto striedania</Label><Input placeholder="napr. Námestie osloboditeľov" {...text("miestoStriedania")} /></div>
+                <div className="sm:col-span-2">
+                  <label className="flex items-center gap-2 text-sm cursor-pointer">
+                    <Checkbox checked={form.aktivny} onCheckedChange={(v) => set("aktivny", !!v)} />
+                    Účet aktívny (neaktívny vodič sa nemôže prihlásiť)
+                  </label>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="flex items-center gap-2 text-sm cursor-pointer">
+                    <Checkbox
+                      checked={form.registracnyPoplatokUhradeny}
+                      onCheckedChange={(v) => set("registracnyPoplatokUhradeny", !!v)}
+                    />
+                    Registračný poplatok (30 €) uhradený
+                  </label>
+                </div>
+              </div>
+            </section>
+
             <section>
               <h3 className="font-semibold text-sm mb-2">Osobné údaje</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

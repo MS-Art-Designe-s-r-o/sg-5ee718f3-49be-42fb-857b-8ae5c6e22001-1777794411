@@ -210,7 +210,7 @@ export default function VodiciPage() {
                 <TableCell className="text-right whitespace-nowrap">
                   {u.roles.includes("VODIC") && (
                     <>
-                      <Button size="sm" variant="ghost" onClick={() => setProfileUser(u)}>Profil / zmluvné údaje</Button>
+                      <Button size="sm" variant="ghost" onClick={() => setProfileUser(u)}>Upraviť profil</Button>
                       <Button size="sm" variant="ghost" onClick={() => setContractUser(u)}>Generovať zmluvu</Button>
                       <Button size="sm" variant="ghost" onClick={() => setListUser(u)}>Zmluvy</Button>
                     </>
@@ -278,7 +278,12 @@ export default function VodiciPage() {
       </Dialog>
 
       {profileUser && (
-        <DriverProfileDialog key={profileUser.id} driver={profileUser} onClose={() => setProfileUser(null)} />
+        <DriverProfileDialog
+          key={profileUser.id}
+          driver={profileUser}
+          onSaved={load}
+          onClose={() => setProfileUser(null)}
+        />
       )}
 
       {contractUser && (
