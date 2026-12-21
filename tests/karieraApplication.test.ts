@@ -90,10 +90,13 @@ test("multipart parser načíta polia aj súbor", () => {
 test("kalkulačka používa potvrdené ceny a provízie", () => {
   const page = readFileSync("src/pages/kariera.tsx", "utf8");
   assert.match(page, /cenaKm:\s*1\.75/);
-  assert.match(page, /provizia:\s*0\.2/);
+  assert.match(page, /etaxi:\s*\{[\s\S]*?provizia:\s*0\.15/);
   assert.match(page, /cenaKm:\s*0\.65/);
   assert.match(page, /provizia:\s*0\.25/);
   assert.match(page, /dph:\s*0\.05/);
+  assert.doesNotMatch(page, /provizia:\s*0\.2,/);
+  assert.equal(page.includes("20 %"), false);
+  assert.equal(page.includes("20%"), false);
 });
 
 test("stránka kariéra nemá staré marketingové frázy ani staré sadzby", () => {
