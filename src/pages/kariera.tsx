@@ -31,7 +31,7 @@ import styles from "@/styles/kariera.module.css";
 export const KARIETA_CALC = {
   etaxi: {
     cenaKm: 1.75,
-    provizia: 0.2,
+    provizia: 0.15,
     licenciaTyzden: 20,
   },
   bolt: {
