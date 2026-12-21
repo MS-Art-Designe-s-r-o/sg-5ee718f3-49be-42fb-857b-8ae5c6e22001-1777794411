@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import {
@@ -55,6 +55,12 @@ const eur = (x: number) => `${n(Math.round(x))}${NB}€`;
 const pct = (x: number) => `${n(x * 100)}${NB}%`;
 const kmPrice = (x: number) => `${n(x, 2)}${NB}€`;
 
+type GoogleReviewsSummary = {
+  source?: string;
+  rating?: number | null;
+  total?: number | null;
+};
+
 function licenciaMesacne() {
   return (KARIETA_CALC.etaxi.licenciaTyzden * 52) / 12;
 }
@@ -79,6 +85,23 @@ export default function KarieraPage() {
   const [zmeny, setZmeny] = useState(15);
   const [dlzka, setDlzka] = useState<number>(KARIETA_CALC.priemernaJazdaKm);
   const [hodiny, setHodiny] = useState(12);
+  const [googleRating, setGoogleRating] = useState<number>(GOOGLE_RATING_FALLBACK.rating);
+  const [googleTotal, setGoogleTotal] = useState<number>(GOOGLE_RATING_FALLBACK.total);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/google-reviews?locale=sk")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: GoogleReviewsSummary | null) => {
+        if (!active || !data || data.source !== "google") return;
+        if (typeof data.rating === "number") setGoogleRating(data.rating);
+        if (typeof data.total === "number") setGoogleTotal(data.total);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const cmp = useMemo(() => porovnanie(km), [km]);
   const cmpMax = Math.max(cmp.e, cmp.b, 1);
@@ -171,10 +194,10 @@ export default function KarieraPage() {
         <section className="border-b border-[#E4E4E7] py-8">
           <div className="container flex flex-wrap items-center justify-between gap-6">
             <div className="flex items-center gap-3">
-              <b className="font-display text-3xl text-[#261A70]">{GOOGLE_RATING_FALLBACK.rating.toLocaleString("sk-SK")}</b>
+              <b className="font-display text-3xl text-[#261A70]">{googleRating.toLocaleString("sk-SK")}</b>
               <span className="text-sm leading-snug text-[#63636E]">
                 <span className="block tracking-widest text-[#E0A800]" aria-hidden="true">★★★★★</span>
-                {GOOGLE_RATING_FALLBACK.total} recenzií na Google
+                {googleTotal} recenzií na Google
               </span>
             </div>
             <p className="font-display font-semibold text-[#261A70]">Firmy, ktoré s nami spolupracujú</p>
