@@ -2,6 +2,7 @@
 // Hodnotenie overené na Google Maps profile 22. 11. 2026: 4,7 z 5, 153 recenzií.
 
 export const LEGAL_NAME = "E-TAXI Košice s.r.o.";
+export const COMPANY_ICO = "55423698";
 export const FOUNDING_DATE = "2020-01";
 export const FLEET_SIZE = 5;
 
