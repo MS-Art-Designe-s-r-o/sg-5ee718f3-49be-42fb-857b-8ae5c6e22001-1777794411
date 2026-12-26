@@ -250,6 +250,7 @@ export const hu: Dictionary = {
       { label: "Jármű beszennyezése", price: "50 €-tól" },
       { label: "Beszennyezés hányással", price: "150 €" },
       { label: "Háziállat felár", price: "2 €" },
+      { label: "Ünnepi felár (dec. 24., dec. 31., jan. 1., 17:00–06:00)", price: "+100%" },
       { label: "Kártyás fizetés", price: "ingyenes" },
       { label: "Előzetes foglalás", price: "ingyenes" },
       { label: "DRINK Taxi", price: "2× fuvardíj, min. 20 €" },
@@ -474,7 +475,7 @@ export const hu: Dictionary = {
         id: "6",
         question: "Hogyan számítják ki a fuvardíjat?",
         answer:
-          "Az ár a következőkből áll: alapdíj (2 €; a városon kívüli fuvaroknál 0,75 €/km kerül felszámításra az indulási vagy az úti cél helyétől számítva, amelyik közelebb van a városhoz), kilométerdíj (1,50 €/km) és esetleges felárak (éjszakai, hétvégi, csomag). Pontos becsléshez használja online űrlapunkat, vagy hívjon minket.",
+          "Az ár a következőkből áll: alapdíj (2 €; a belvároson kívüli fuvaroknál 0,75 €/km kerül felszámításra az indulási vagy az úti cél helyétől számítva, amelyik közelebb van a városhoz), kilométerdíj (1,50 €/km), esetleges ünnepi felár (+100% dec. 24-én, dec. 31-én és jan. 1-jén 17:00-tól 06:00-ig) és háziállat-felár (2 €). Pontos becsléshez használja online űrlapunkat, vagy hívjon minket.",
       },
       {
         id: "7",
@@ -647,7 +648,7 @@ export const hu: Dictionary = {
         title: "3. Csomagszállítás",
         items: [
           "A standard csomag (max. 23 kg) benne van a fuvardíjban",
-          "A túlméretes csomag az árlista szerint felár alá eshet",
+          "A csomagért felárat nem számítunk fel",
           "A sofőr köteles segíteni a nehéz csomagok be- és kirakodásában",
           "A sofőr által okozott csomagkárokért a taxiszolgálat felel",
         ],
@@ -681,7 +682,7 @@ export const hu: Dictionary = {
       },
     ],
     validFromLabel: "Érvényes:",
-    validFromValue: "2026. január 1-től",
+    validFromValue: "2026. december 27-től",
     validNote: "Ezek a szabályok bármikor frissülhetnek. Az aktuális verzió mindig elérhető ezen az oldalon.",
   },
 

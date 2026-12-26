@@ -250,6 +250,7 @@ export const sk = {
       { label: "Znečistenie vozidla", price: "od 50 €" },
       { label: "Znečistenie zvratkami", price: "150 €" },
       { label: "Príplatok za domáce zviera", price: "2 €" },
+      { label: "Sviatočný príplatok (24. 12., 31. 12., 1. 1. od 17:00 do 06:00)", price: "+100 %" },
       { label: "Platba kartou", price: "zdarma" },
       { label: "Časová objednávka", price: "zdarma" },
       { label: "DRINK Taxi", price: "2x jazdné, min. 20€" },
@@ -474,7 +475,7 @@ export const sk = {
         id: "6",
         question: "Ako sa počíta cena jazdy?",
         answer:
-          "Cena sa skladá z: štartovného (2 €; pri jazde mimo mesta sa pripočítava 0,75 €/km k štartu alebo cieľu podľa toho, čo je bližšie), kilometrovej sadzby (1,50 €/km) a prípadných prirážok (nočná, víkendová, batožina). Pre presný odhad použite náš online formulár alebo zavolajte.",
+          "Cena sa skladá zo štartovného (2 €; pri jazde mimo centra sa pripočítava 0,75 €/km k štartu alebo cieľu podľa toho, čo je bližšie), jazdného (1,50 €/km), prípadného sviatočného príplatku (+100 % na 24. 12., 31. 12. a 1. 1. od 17:00 do 06:00) a príplatku za domáce zviera (2 €). Pre presný odhad použite náš online formulár alebo zavolajte.",
       },
       {
         id: "7",
@@ -647,7 +648,7 @@ export const sk = {
         title: "3. Preprava batožiny",
         items: [
           "Štandardná batožina (do 23 kg) je v cene jazdy zahrnutá",
-          "Nadrozmerná batožina môže podliehať príplatku podľa cenníka",
+          "Za batožinu sa neúčtuje príplatok",
           "Vodič je povinný pomôcť pri nakladaní a vykladaní ťažkej batožiny",
           "Za škody na batožine spôsobené vodičom zodpovedá taxislužba",
         ],
@@ -681,7 +682,7 @@ export const sk = {
       },
     ],
     validFromLabel: "Platnosť od:",
-    validFromValue: "1. január 2026",
+    validFromValue: "27. december 2026",
     validNote: "Tieto pravidlá môžu byť kedykoľvek aktualizované. Aktuálna verzia je vždy dostupná na tejto stránke.",
   },
 
