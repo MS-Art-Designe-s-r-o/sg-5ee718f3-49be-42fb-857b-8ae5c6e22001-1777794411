@@ -6,9 +6,14 @@ import { useEffect } from "react";
 import { ThemeProvider } from "@/contexts/ThemeProvider";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Toaster } from "@/components/ui/toaster";
-import { getMetaPixelId, metaPixelBootstrap, trackMeta } from "@/lib/metaPixel";
+import {
+  getMetaPixelIds,
+  metaPixelBootstrap,
+  metaPixelNoscriptSrc,
+  trackMeta,
+} from "@/lib/metaPixel";
 
-const META_PIXEL_ID = getMetaPixelId();
+const META_PIXEL_IDS = getMetaPixelIds();
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
@@ -68,18 +73,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }}
       />
       <Script id="meta-pixel" strategy="afterInteractive">
-        {metaPixelBootstrap(META_PIXEL_ID)}
+        {metaPixelBootstrap(META_PIXEL_IDS)}
       </Script>
       <noscript>
         {/* Plain img: the 1×1 pixel must load with JavaScript disabled, so next/image does not apply. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          height={1}
-          width={1}
-          style={{ display: "none" }}
-          alt=""
-          src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
-        />
+        {META_PIXEL_IDS.map((pixelId) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={pixelId}
+            height={1}
+            width={1}
+            style={{ display: "none" }}
+            alt=""
+            src={metaPixelNoscriptSrc(pixelId)}
+          />
+        ))}
       </noscript>
       <Component {...pageProps} />
       <CookieConsent />
