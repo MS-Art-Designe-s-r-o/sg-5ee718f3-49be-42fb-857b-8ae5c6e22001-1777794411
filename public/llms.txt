@@ -9,7 +9,7 @@ Objednávka: online formulár na webe, mobilná aplikácia (App Store, Google Pl
 
 ## Hlavné stránky
 - [Domov](https://e-taxike.sk/): služby, vozový park, FAQ, objednávka
-- [Cenník](https://e-taxike.sk/cennik): štartovné 2 € (mimo mesta 0,75 €/km), jazdné 1,50 €/km, letiskové a diaľkové transfery
+- [Cenník](https://e-taxike.sk/cennik): štartovné 2 € (mimo centra 0,75 €/km), jazdné 1,50 €/km, sviatočný príplatok +100 % (24. 12., 31. 12., 1. 1. od 17:00 do 06:00), domáce zviera 2 €, letiskové a diaľkové transfery
 - [Taxi pre firmy](https://e-taxike.sk/sluzby-pre-firmy): firemné transfery, mesačné vyúčtovanie, objednávanie cez webový formulár https://das.taxximo.com (objednávky, stav, vozidlá na mape, história)
 - [Prepravný poriadok](https://e-taxike.sk/prepravny-poriadok)
 - [Blog](https://e-taxike.sk/blog)
@@ -30,5 +30,5 @@ Objednávka: online formulár na webe, mobilná aplikácia (App Store, Google Pl
 ## Kľúčové fakty
 - Činnosť od januára 2020; vozový park: aktuálne 5 vozidiel
 - Nie sme platcami DPH; faktúry sa vystavujú bez DPH
-- Štartovné 2 €, pri jazde mimo mesta sa pripočítava 0,75 €/km; detské sedačky bezplatne po dohode pri objednávke
+- Štartovné 2 €, pri jazde mimo centra sa pripočítava 0,75 €/km; jazdné 1,50 €/km; sviatočný príplatok +100 % na 24. 12., 31. 12. a 1. 1. od 17:00 do 06:00; domáce zviera 2 €; detské sedačky bezplatne po dohode pri objednávke
 - Jazyky webu: slovenčina, angličtina, nemčina, maďarčina; letiskové transfery aj po poľsky (/pl/…). Blog len po slovensky

@@ -60,9 +60,9 @@ export function PricingSection() {
               <CardContent className="pt-6">
                 <ul className="space-y-4">
                   {t.pricing.basicPricing.map((item, index) => (
-                    <li key={index} className="flex justify-between items-center border-b border-border/50 pb-2 last:border-0 last:pb-0">
+                    <li key={index} className="flex justify-between items-start gap-4 border-b border-border/50 pb-2 last:border-0 last:pb-0">
                       <span className="font-medium text-foreground/80">{item.label}</span>
-                      <span className="font-bold tabular-nums whitespace-nowrap ml-4">{item.price}</span>
+                      <span className="font-bold tabular-nums whitespace-nowrap shrink-0">{item.price}</span>
                     </li>
                   ))}
                 </ul>

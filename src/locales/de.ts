@@ -250,6 +250,7 @@ export const de: Dictionary = {
       { label: "Verschmutzung des Fahrzeugs", price: "ab 50 €" },
       { label: "Verschmutzung durch Erbrochenes", price: "150 €" },
       { label: "Zuschlag für Haustiere", price: "2 €" },
+      { label: "Feiertagszuschlag (24. 12., 31. 12., 1. 1., 17:00–06:00)", price: "+100 %" },
       { label: "Kartenzahlung", price: "kostenlos" },
       { label: "Vorausbuchung", price: "kostenlos" },
       { label: "DRINK-Taxi", price: "2× Fahrpreis, min. 20 €" },
@@ -474,7 +475,7 @@ export const de: Dictionary = {
         id: "6",
         question: "Wie wird der Fahrpreis berechnet?",
         answer:
-          "Der Preis setzt sich zusammen aus: einer Grundgebühr (2 €; bei Fahrten außerhalb der Stadt kommen 0,75 €/km hinzu, gerechnet ab Start oder Ziel, je nachdem, was näher an der Stadt liegt), einem Kilometertarif (1,50 €/km) und eventuellen Zuschlägen (nachts, am Wochenende, Gepäck). Für einen genauen Kostenvoranschlag nutzen Sie unser Online-Formular oder rufen Sie uns an.",
+          "Der Preis setzt sich zusammen aus: einer Grundgebühr (2 €; bei Fahrten außerhalb der Innenstadt kommen 0,75 €/km hinzu, gerechnet ab Start oder Ziel, je nachdem, was näher an der Stadt liegt), einem Kilometertarif (1,50 €/km), einem eventuellen Feiertagszuschlag (+100 % am 24. 12., 31. 12. und 1. 1. von 17:00 bis 06:00) und einem Zuschlag für Haustiere (2 €). Für einen genauen Kostenvoranschlag nutzen Sie unser Online-Formular oder rufen Sie uns an.",
       },
       {
         id: "7",
@@ -647,7 +648,7 @@ export const de: Dictionary = {
         title: "3. Gepäckbeförderung",
         items: [
           "Standardgepäck (bis 23 kg) ist im Fahrpreis enthalten",
-          "Übergroßes Gepäck kann laut Preisliste einem Zuschlag unterliegen",
+          "Für Gepäck wird kein Zuschlag erhoben",
           "Der Fahrer ist verpflichtet, beim Ein- und Ausladen von schwerem Gepäck zu helfen",
           "Für vom Fahrer verursachte Gepäckschäden haftet der Taxidienst",
         ],
@@ -681,7 +682,7 @@ export const de: Dictionary = {
       },
     ],
     validFromLabel: "Gültig ab:",
-    validFromValue: "1. Januar 2026",
+    validFromValue: "27. Dezember 2026",
     validNote: "Diese Regeln können jederzeit aktualisiert werden. Die aktuelle Version ist stets auf dieser Seite verfügbar.",
   },
 

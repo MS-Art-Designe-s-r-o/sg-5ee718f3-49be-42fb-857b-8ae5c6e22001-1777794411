@@ -250,6 +250,7 @@ export const en: Dictionary = {
       { label: "Vehicle soiling", price: "from €50" },
       { label: "Soiling by vomiting", price: "€150" },
       { label: "Pet surcharge", price: "€2" },
+      { label: "Holiday surcharge (24 Dec, 31 Dec, 1 Jan, 17:00–06:00)", price: "+100%" },
       { label: "Card payment", price: "free" },
       { label: "Advance booking", price: "free" },
       { label: "DRINK Taxi", price: "2× the fare, min. €20" },
@@ -474,7 +475,7 @@ export const en: Dictionary = {
         id: "6",
         question: "How is the fare calculated?",
         answer:
-          "The price consists of: a base fare (€2; for trips outside the city, €0.75/km is added, counted from the pickup or the destination, whichever is closer to the city), a per-kilometre rate (€1.50/km) and any surcharges (night, weekend, luggage). For an exact estimate, use our online form or give us a call.",
+          "The price consists of: a base fare (€2; for trips outside the city centre, €0.75/km is added, counted from the pickup or the destination, whichever is closer to the city), a per-kilometre rate (€1.50/km), a possible holiday surcharge (+100% on 24 Dec, 31 Dec and 1 Jan from 17:00 to 06:00) and a pet surcharge (€2). For an exact estimate, use our online form or give us a call.",
       },
       {
         id: "7",
@@ -647,7 +648,7 @@ export const en: Dictionary = {
         title: "3. Luggage",
         items: [
           "Standard luggage (up to 23 kg) is included in the fare",
-          "Oversized luggage may be subject to a surcharge according to the price list",
+          "There is no surcharge for luggage",
           "The driver is obliged to help with loading and unloading heavy luggage",
           "The taxi service is liable for luggage damage caused by the driver",
         ],
@@ -681,7 +682,7 @@ export const en: Dictionary = {
       },
     ],
     validFromLabel: "Valid from:",
-    validFromValue: "1 January 2026",
+    validFromValue: "27 December 2026",
     validNote: "These rules may be updated at any time. The current version is always available on this page.",
   },
 

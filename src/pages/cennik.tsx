@@ -58,9 +58,9 @@ export default function CennikPage() {
                 <CardContent className="pt-6">
                   <ul className="space-y-4">
                     {t.pricing.basicPricing.map((item, index) =>
-                    <li key={index} className="flex justify-between items-center border-b border-border/50 pb-3 last:border-0 last:pb-0">
+                    <li key={index} className="flex justify-between items-start gap-4 border-b border-border/50 pb-3 last:border-0 last:pb-0">
                         <span className="text-foreground">{item.label}</span>
-                        <span className="font-semibold text-[#282462] tabular-nums">
+                        <span className="font-semibold text-[#282462] tabular-nums whitespace-nowrap shrink-0">
                           {item.price}
                         </span>
                       </li>
