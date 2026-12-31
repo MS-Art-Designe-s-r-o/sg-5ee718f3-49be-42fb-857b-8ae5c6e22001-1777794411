@@ -16,10 +16,10 @@ export interface SEOProps {
   alternates?: { hrefLang: string; href: string }[];
 }
 
-export function SEOElements() {
+export function SEOElements({ robots = "index, follow" }: { robots?: string }) {
   return (
     <>
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={robots} />
       <meta name="author" content="E-TAXI Košice" />
 
       {/* Geo Tags */}

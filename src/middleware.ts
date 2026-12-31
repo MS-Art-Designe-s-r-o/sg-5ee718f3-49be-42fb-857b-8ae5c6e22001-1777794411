@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 import { legacyPostRedirect } from "@/lib/legacyPostRedirects";
+import { isHiddenInternalPath } from "@/lib/hiddenTeslaCalc";
 
 const SESSION_COOKIE = "etaxi_session";
 
@@ -32,6 +33,13 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(legacy, 301);
   }
 
+  if (isHiddenInternalPath(pathname)) {
+    const res = NextResponse.next();
+    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    res.headers.set("Cache-Control", "private, no-store");
+    return res;
+  }
+
   // Ďalej len portál.
   if (!/^\/((en|de|hu|pl)\/)?portal(\/|$)/.test(pathname)) {
     return NextResponse.next();
@@ -57,5 +65,5 @@ export async function middleware(req: NextRequest) {
 
 export const config = {
   // "/" pokrýva aj /en, /de, /hu (Next i18n pridáva jazykové prefixy k matcherom automaticky).
-  matcher: ["/", "/portal/:path*", "/en/portal/:path*"],
+  matcher: ["/", "/portal/:path*", "/en/portal/:path*", "/interne/:path*", "/en/interne/:path*", "/de/interne/:path*", "/hu/interne/:path*", "/pl/interne/:path*"],
 };
