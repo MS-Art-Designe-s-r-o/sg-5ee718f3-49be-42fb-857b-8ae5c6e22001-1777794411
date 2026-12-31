@@ -50,6 +50,10 @@ const nextConfig = {
     return [{ source: "/blog/obrazky/:file", destination: "/api/blog/image/:file" }];
   },
   async headers() {
+    const noIndex = [
+      { key: "X-Robots-Tag", value: "noindex, nofollow" },
+      { key: "Cache-Control", value: "private, no-store" },
+    ];
     return [
       {
         source: "/(.*)",
@@ -60,6 +64,8 @@ const nextConfig = {
           },
         ],
       },
+      { source: "/interne/:path*", headers: noIndex },
+      { source: "/:locale(en|de|hu|pl)/interne/:path*", headers: noIndex },
     ];
   },
 };
